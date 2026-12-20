@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Starkeeper</title>
 <meta name="claude:search" content="Starkeeper is a 3D adventure game. You are a small lantern robot walking around a tiny round planet, collecting fallen star shards while dodging drifting shadow wisps. Low-poly look, night sky, glowing lights. Similar to Super Mario Galaxy style planet walking.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#070a1a">
 <style>
 html,body{margin:0;height:100%;background:#070a1a;overflow:hidden;font-family:system-ui,sans-serif;color:#e8f0ff}
 canvas{display:block}
-#hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;display:flex;gap:14px;align-items:center;pointer-events:none;font-weight:600}
+#hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0 calc(env(safe-area-inset-left,0px) + 14px);display:flex;gap:14px;align-items:center;pointer-events:none;font-weight:600}
 .bar{width:130px;height:10px;background:#1b2347;border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:#ffd36b;width:100%;transition:width .2s}
 #pu{background:#6be3ff}
@@ -14,7 +14,8 @@ canvas{display:block}
 #ov p{max-width:420px;line-height:1.5;color:#b9c6ef}
 #ov button{margin-top:18px;font-size:18px;padding:12px 30px;border:0;border-radius:30px;background:#ffd36b;color:#1a1530;font-weight:700;cursor:pointer}
 #msg{position:fixed;left:0;right:0;bottom:60px;text-align:center;color:#fff;font-size:18px;pointer-events:none;text-shadow:0 2px 8px #000}
-html,body{touch-action:none}#ov{z-index:10}
+html,body{touch-action:none}#ov{z-index:10;overflow:auto;justify-content:safe center}
+@media (max-height:520px){#ov h1{font-size:28px;margin:0}#ov p{font-size:13px;line-height:1.35;margin:6px 0}#ov button{margin-top:8px;padding:8px 26px;font-size:16px}}
 #tz{position:fixed;left:0;bottom:0;width:55%;height:60%;touch-action:none;display:none;z-index:2}
 #knob{position:fixed;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,211,107,.35);border:2px solid #ffd36b;display:none;pointer-events:none;z-index:2}
 .tb{position:fixed;right:calc(env(safe-area-inset-right,0px) + 18px);width:78px;height:78px;border-radius:50%;background:rgba(107,227,255,.25);border:2px solid #6be3ff;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;touch-action:none;user-select:none;z-index:2}
